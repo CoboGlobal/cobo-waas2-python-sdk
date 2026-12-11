@@ -243,6 +243,7 @@ cobo_waas2/models/destination_source.py
 cobo_waas2/models/destination_type.py
 cobo_waas2/models/destination_wallet_address_detail.py
 cobo_waas2/models/destination_wallet_type.py
+cobo_waas2/models/disposition_auto_fuel.py
 cobo_waas2/models/disposition_event_data.py
 cobo_waas2/models/disposition_query_response.py
 cobo_waas2/models/disposition_response.py
@@ -518,6 +519,7 @@ cobo_waas2/models/payment_payout_bank_account_target.py
 cobo_waas2/models/payment_payout_detail.py
 cobo_waas2/models/payment_payout_event.py
 cobo_waas2/models/payment_payout_item.py
+cobo_waas2/models/payment_payout_notice.py
 cobo_waas2/models/payment_payout_param.py
 cobo_waas2/models/payment_payout_recipient_info.py
 cobo_waas2/models/payment_payout_requested_target.py
@@ -1145,6 +1147,7 @@ docs/DestinationWalletAddressDetail.md
 docs/DestinationWalletType.md
 docs/DevelopersApi.md
 docs/DevelopersWebhooksApi.md
+docs/DispositionAutoFuel.md
 docs/DispositionEventData.md
 docs/DispositionQueryResponse.md
 docs/DispositionResponse.md
@@ -1425,6 +1428,7 @@ docs/PaymentPayoutBankAccountTarget.md
 docs/PaymentPayoutDetail.md
 docs/PaymentPayoutEvent.md
 docs/PaymentPayoutItem.md
+docs/PaymentPayoutNotice.md
 docs/PaymentPayoutParam.md
 docs/PaymentPayoutRecipientInfo.md
 docs/PaymentPayoutRequestedTarget.md
@@ -2066,6 +2070,7 @@ test/test_destination_wallet_address_detail.py
 test/test_destination_wallet_type.py
 test/test_developers_api.py
 test/test_developers_webhooks_api.py
+test/test_disposition_auto_fuel.py
 test/test_disposition_event_data.py
 test/test_disposition_query_response.py
 test/test_disposition_response.py
@@ -2347,6 +2352,7 @@ test/test_payment_payout_bank_account_target.py
 test/test_payment_payout_detail.py
 test/test_payment_payout_event.py
 test/test_payment_payout_item.py
+test/test_payment_payout_notice.py
 test/test_payment_payout_param.py
 test/test_payment_payout_recipient_info.py
 test/test_payment_payout_requested_target.py

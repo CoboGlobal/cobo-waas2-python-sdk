@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from cobo_waas2.models.payment_bulk_send_item_status import PaymentBulkSendItemStatus
 from cobo_waas2.models.payment_bulk_send_item_validation_status import PaymentBulkSendItemValidationStatus
+from cobo_waas2.models.payment_transaction import PaymentTransaction
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -36,7 +37,8 @@ class PaymentBulkSendItem(BaseModel):
     status: PaymentBulkSendItemStatus
     validation_status: PaymentBulkSendItemValidationStatus
     failed_reason: Optional[StrictStr] = Field(default=None, description="The reason why the bulk send item failed.")
-    __properties: ClassVar[List[str]] = ["bulk_send_item_id", "token_id", "receiving_address", "amount", "description", "tx_hash", "status", "validation_status", "failed_reason"]
+    transactions: Optional[List[PaymentTransaction]] = Field(default=None, description="An array of transactions associated with this bulk send item.")
+    __properties: ClassVar[List[str]] = ["bulk_send_item_id", "token_id", "receiving_address", "amount", "description", "tx_hash", "status", "validation_status", "failed_reason", "transactions"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,6 +79,13 @@ class PaymentBulkSendItem(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in transactions (list)
+        _items = []
+        if self.transactions:
+            for _item in self.transactions:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['transactions'] = _items
         return _dict
 
     @classmethod
@@ -97,7 +106,8 @@ class PaymentBulkSendItem(BaseModel):
             "tx_hash": obj.get("tx_hash"),
             "status": obj.get("status"),
             "validation_status": obj.get("validation_status"),
-            "failed_reason": obj.get("failed_reason")
+            "failed_reason": obj.get("failed_reason"),
+            "transactions": [PaymentTransaction.from_dict(_item) for _item in obj["transactions"]] if obj.get("transactions") is not None else None
         })
         return _obj
 

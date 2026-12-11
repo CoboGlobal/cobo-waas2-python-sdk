@@ -12,7 +12,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.47.0"
+__version__ = "1.48.0"
 
 # import apis into sdk package
 from cobo_waas2.api.address_books_api import AddressBooksApi
@@ -255,6 +255,7 @@ from cobo_waas2.models.destination_source import DestinationSource
 from cobo_waas2.models.destination_type import DestinationType
 from cobo_waas2.models.destination_wallet_address_detail import DestinationWalletAddressDetail
 from cobo_waas2.models.destination_wallet_type import DestinationWalletType
+from cobo_waas2.models.disposition_auto_fuel import DispositionAutoFuel
 from cobo_waas2.models.disposition_event_data import DispositionEventData
 from cobo_waas2.models.disposition_query_response import DispositionQueryResponse
 from cobo_waas2.models.disposition_response import DispositionResponse
@@ -530,6 +531,7 @@ from cobo_waas2.models.payment_payout_bank_account_target import PaymentPayoutBa
 from cobo_waas2.models.payment_payout_detail import PaymentPayoutDetail
 from cobo_waas2.models.payment_payout_event import PaymentPayoutEvent
 from cobo_waas2.models.payment_payout_item import PaymentPayoutItem
+from cobo_waas2.models.payment_payout_notice import PaymentPayoutNotice
 from cobo_waas2.models.payment_payout_param import PaymentPayoutParam
 from cobo_waas2.models.payment_payout_recipient_info import PaymentPayoutRecipientInfo
 from cobo_waas2.models.payment_payout_requested_target import PaymentPayoutRequestedTarget

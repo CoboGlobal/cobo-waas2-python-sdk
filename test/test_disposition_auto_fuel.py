@@ -12,11 +12,11 @@
 
 import unittest
 
-from cobo_waas2.models.merchant_kyc_company_type import MerchantKycCompanyType
+from cobo_waas2.models.disposition_auto_fuel import DispositionAutoFuel
 
 
-class TestMerchantKycCompanyType(unittest.TestCase):
-    """MerchantKycCompanyType unit test stubs"""
+class TestDispositionAutoFuel(unittest.TestCase):
+    """DispositionAutoFuel unit test stubs"""
 
     def setUp(self):
         pass
@@ -24,9 +24,9 @@ class TestMerchantKycCompanyType(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def testMerchantKycCompanyType(self):
-        """Test MerchantKycCompanyType"""
-        # inst = MerchantKycCompanyType()
+    def testDispositionAutoFuel(self):
+        """Test DispositionAutoFuel"""
+        # inst = DispositionAutoFuel()
 
 
 if __name__ == '__main__':

@@ -36,13 +36,13 @@ class TestGetExchangeRate200Response(unittest.TestCase):
             return GetExchangeRate200Response(
                 token_id = 'ETH_USDT',
                 currency = 'USD',
-                rate = '1.00'
+                rate = '0.9986122299'
             )
         else:
             return GetExchangeRate200Response(
                 token_id = 'ETH_USDT',
                 currency = 'USD',
-                rate = '1.00',
+                rate = '0.9986122299',
         )
         """
 

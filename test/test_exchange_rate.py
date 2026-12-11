@@ -36,13 +36,13 @@ class TestExchangeRate(unittest.TestCase):
             return ExchangeRate(
                 token_id = 'ETH_USDT',
                 currency = 'USD',
-                rate = '1.00'
+                rate = '0.9986122299'
             )
         else:
             return ExchangeRate(
                 token_id = 'ETH_USDT',
                 currency = 'USD',
-                rate = '1.00',
+                rate = '0.9986122299',
         )
         """
 

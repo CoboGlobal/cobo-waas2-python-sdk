@@ -18,6 +18,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from cobo_waas2.models.disposition_auto_fuel import DispositionAutoFuel
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -31,7 +32,8 @@ class RefundDisposition(BaseModel):
     disposition_amount: StrictStr = Field(description="The amount to be refunded from the original transaction, specified as a numeric string. This value cannot exceed the total amount of the original transaction. ")
     category_names: Optional[List[StrictStr]] = Field(default=None, description="Custom categories to identify and track this refund transaction. Used for transaction classification and reporting.")
     description: Optional[Annotated[str, Field(strict=True, max_length=200)]] = Field(default=None, description="Additional notes or description for the refund.")
-    __properties: ClassVar[List[str]] = ["transaction_id", "destination_address", "disposition_amount", "category_names", "description"]
+    auto_fuel: Optional[DispositionAutoFuel] = None
+    __properties: ClassVar[List[str]] = ["transaction_id", "destination_address", "disposition_amount", "category_names", "description", "auto_fuel"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,7 +90,8 @@ class RefundDisposition(BaseModel):
             "destination_address": obj.get("destination_address"),
             "disposition_amount": obj.get("disposition_amount"),
             "category_names": obj.get("category_names"),
-            "description": obj.get("description")
+            "description": obj.get("description"),
+            "auto_fuel": obj.get("auto_fuel")
         })
         return _obj
 

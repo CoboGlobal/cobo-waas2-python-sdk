@@ -44,7 +44,42 @@ class TestListBulkSendItems200Response(unittest.TestCase):
                         tx_hash = '0xabc123456789def0000000000000000000000000', 
                         status = 'Pending', 
                         validation_status = 'Pending', 
-                        failed_reason = 'Cannot charge payout fee: Fee Station balance is insufficient. Please add funds to Fee Station and try again.', )
+                        failed_reason = 'Cannot charge payout fee: Fee Station balance is insufficient. Please add funds to Fee Station and try again.', 
+                        transactions = [
+                            cobo_waas2.models.payment_transaction.PaymentTransaction(
+                                tx_id = 'tx_123e4567-e89b-12d3-a456-426614174003', 
+                                tx_hash = '0x742d35Cc6634C0532925a3b844Bc454e4438f44e', 
+                                token_id = 'ETH_USDT', 
+                                from_address = '0xF8e4bfc10A2821DF52D3322cB5170E5E9276b537', 
+                                to_address = '0x15B95A2D8af95D9F48148667B6b8B3CdF89e4F15', 
+                                amount = '0.15', 
+                                status = 'Submitted', 
+                                sub_status = 'PendingDoubleCheck', 
+                                failed_reason = 'Rejected by signer Cobo TSS', 
+                                counterparty = cobo_waas2.models.counterparty.Counterparty(
+                                    counterparty_id = '123e4567-e89b-12d3-a456-426614174003', 
+                                    counterparty_type = 'Individual', 
+                                    counterparty_name = 'Counterparty A', 
+                                    country = 'USA', 
+                                    email = 'counterparty@example.com', 
+                                    contact_address = '123 Main St, Anytown, USA', 
+                                    created_timestamp = 1744689600, 
+                                    updated_timestamp = 1744689600, ), 
+                                destination = cobo_waas2.models.destination.Destination(
+                                    destination_id = '123e4567-e89b-12d3-a456-426614174003', 
+                                    destination_type = 'Individual', 
+                                    destination_name = 'Destination A', 
+                                    source = 'Client', 
+                                    country = 'USA', 
+                                    email = 'destination@example.com', 
+                                    contact_address = '123 Main St, Anytown, USA', 
+                                    merchant_id = 'M1001', 
+                                    fiat_entry_kyc_id = 'f47ac10b-58cc-4372-a567-0e02b2c3d479', 
+                                    created_timestamp = 1744689600, 
+                                    updated_timestamp = 1744689600, ), 
+                                created_timestamp = 1610445878970, 
+                                updated_timestamp = 1610445878970, )
+                            ], )
                     ],
                 pagination = cobo_waas2.models.pagination.Pagination(
                     before = 'RqeEoTkgKG5rpzqYzg2Hd3szmPoj2cE7w5jWwShz3C1vyGmk1', 

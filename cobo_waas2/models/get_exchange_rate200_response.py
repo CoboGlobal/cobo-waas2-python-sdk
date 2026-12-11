@@ -27,7 +27,7 @@ class GetExchangeRate200Response(BaseModel):
     """  # noqa: E501
     token_id: StrictStr = Field(description="The token ID, which identifies the cryptocurrency.")
     currency: StrictStr = Field(description="The fiat currency.")
-    rate: StrictStr = Field(description="The current exchange rate between the specified currency pair. Expressed as the amount of fiat currency per one unit of cryptocurrency. For example, if the cryptocurrency is USDT and the fiat currency is USD, a rate of \"0.99\" means 1 USDT = 0.99 USD.")
+    rate: StrictStr = Field(description="The current exchange rate between the specified currency pair. Expressed as the amount of fiat currency per one unit of cryptocurrency. For example, if the cryptocurrency is USDT and the fiat currency is USD, a rate of \"0.9986122299\" means 1 USDT = 0.9986122299 USD.")
     __properties: ClassVar[List[str]] = ["token_id", "currency", "rate"]
 
     model_config = ConfigDict(
