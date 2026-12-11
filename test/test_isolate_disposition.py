@@ -38,7 +38,8 @@ class TestIsolateDisposition(unittest.TestCase):
                 destination_address = '0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb7',
                 disposition_amount = '1.5',
                 category_names = ["Compliance","Isolate","AML"],
-                description = 'Isolate funds due to compliance requirements - Case #12345'
+                description = 'Isolate funds due to compliance requirements - Case #12345',
+                auto_fuel = 'DisableAutoFuel'
             )
         else:
             return IsolateDisposition(

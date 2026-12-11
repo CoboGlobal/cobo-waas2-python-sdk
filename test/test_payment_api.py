@@ -530,6 +530,18 @@ class TestPaymentApi(unittest.TestCase):
         api_response = self.api.get_payout_by_id(payout_id)
         """
 
+    def test_get_payout_notice_by_id(self) -> None:
+        """
+        Test case for get_payout_notice_by_id
+
+        Get payout notice URL
+        """
+        """
+        payout_id = 'aff0e1cb-15b2-4e1f-9b9d-a9133715986f'
+
+        api_response = self.api.get_payout_notice_by_id(payout_id)
+        """
+
     def test_get_psp_balance(self) -> None:
         """
         Test case for get_psp_balance

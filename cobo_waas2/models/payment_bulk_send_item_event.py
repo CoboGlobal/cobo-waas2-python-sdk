@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_v
 from typing import Any, ClassVar, Dict, List, Optional
 from cobo_waas2.models.payment_bulk_send_item_status import PaymentBulkSendItemStatus
 from cobo_waas2.models.payment_bulk_send_item_validation_status import PaymentBulkSendItemValidationStatus
+from cobo_waas2.models.payment_transaction import PaymentTransaction
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -37,12 +38,13 @@ class PaymentBulkSendItemEvent(BaseModel):
     status: PaymentBulkSendItemStatus
     validation_status: PaymentBulkSendItemValidationStatus
     failed_reason: Optional[StrictStr] = Field(default=None, description="The reason why the bulk send item failed.")
+    transactions: Optional[List[PaymentTransaction]] = Field(default=None, description="An array of transactions associated with this bulk send item.")
     bulk_send_id: StrictStr = Field(description="The bulk send ID that this item belongs to.")
     request_id: Optional[StrictStr] = Field(default=None, description="The request ID of the bulk send batch.")
     source_account: StrictStr = Field(description="The source account ID of the bulk send batch.")
     created_timestamp: StrictInt = Field(description="The created time of the bulk send item, represented as a UNIX timestamp in seconds.")
     updated_timestamp: StrictInt = Field(description="The updated time of the bulk send item, represented as a UNIX timestamp in seconds.")
-    __properties: ClassVar[List[str]] = ["data_type", "bulk_send_item_id", "token_id", "receiving_address", "amount", "description", "tx_hash", "status", "validation_status", "failed_reason", "bulk_send_id", "request_id", "source_account", "created_timestamp", "updated_timestamp"]
+    __properties: ClassVar[List[str]] = ["data_type", "bulk_send_item_id", "token_id", "receiving_address", "amount", "description", "tx_hash", "status", "validation_status", "failed_reason", "transactions", "bulk_send_id", "request_id", "source_account", "created_timestamp", "updated_timestamp"]
 
     @field_validator('data_type')
     def data_type_validate_enum(cls, value):
@@ -90,6 +92,13 @@ class PaymentBulkSendItemEvent(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in transactions (list)
+        _items = []
+        if self.transactions:
+            for _item in self.transactions:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['transactions'] = _items
         return _dict
 
     @classmethod
@@ -112,6 +121,7 @@ class PaymentBulkSendItemEvent(BaseModel):
             "status": obj.get("status"),
             "validation_status": obj.get("validation_status"),
             "failed_reason": obj.get("failed_reason"),
+            "transactions": [PaymentTransaction.from_dict(_item) for _item in obj["transactions"]] if obj.get("transactions") is not None else None,
             "bulk_send_id": obj.get("bulk_send_id"),
             "request_id": obj.get("request_id"),
             "source_account": obj.get("source_account"),
